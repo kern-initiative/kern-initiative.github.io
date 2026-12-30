@@ -1,0 +1,200 @@
+:root {
+    color-scheme: light;
+    --bg: #F8FAFE;
+    --text: #001336;
+    --primary: #476695;
+    --secondary: #7596C9;
+    --accent: #9A4B36;
+    --on: #F8FAFE;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --bg: #001336;
+        --text: #F8FAFE;
+        --primary: #7596C9;
+        --secondary: #476695;
+        --accent: #E09A86;
+        --on: #001336;
+    }
+
+    header img,
+    .hero img {
+        background: #F8FAFE;
+        padding: 6px;
+        border-radius: 4px;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.125rem / 1.6 "Libre Franklin", system-ui, sans-serif;
+}
+
+.wrap {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+h1,
+h2,
+.brand {
+    font-family: Fraunces, Georgia, serif;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    margin: 2rem 0 1rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+p {
+    max-width: 65ch;
+}
+
+a {
+    color: var(--primary);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.brand img {
+    height: 2.2rem;
+}
+
+nav {
+    display: flex;
+    gap: 1.25rem;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.25rem 0;
+    border-bottom: 3px solid transparent;
+}
+
+nav a[aria-current] {
+    border-color: var(--accent);
+}
+
+.lead {
+    font-size: 1.2rem;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 2rem 0 4rem;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 20rem;
+    justify-self: end;
+}
+
+.button {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--on);
+    padding: 0.7rem 1.3rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.button:hover {
+    background: var(--accent);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0 2rem;
+    border-top: 2px solid var(--secondary);
+    padding: 2rem 0;
+}
+
+.project {
+    border-left: 0.75rem solid var(--accent);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 1rem 0 3rem;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 3rem;
+    border-top: 2px solid var(--secondary);
+}
+
+.list a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1.1rem 0.25rem;
+    border-bottom: 2px solid var(--secondary);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.list span {
+    color: var(--primary);
+}
+
+.list a:hover strong {
+    color: var(--accent);
+}
+
+footer {
+    font-size: 0.95rem;
+    border-top: 2px solid var(--secondary);
+}
+
+@media (max-width: 40rem) {
+    .hero,
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .hero img {
+        justify-self: start;
+        max-width: 10rem;
+    }
+}
